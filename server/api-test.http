@@ -1,0 +1,12 @@
+### Submit Feedback (POST)
+POST http://localhost:5000/api/feedback/submit
+Content-Type: application/json
+
+{
+  "dishName": "Paneer Butter Masala",
+  "rating": 5,
+  "comment": "Really nice!"
+}
+
+### Get Feedback Analytics (GET)
+GET http://localhost:5000/api/feedback/analytics

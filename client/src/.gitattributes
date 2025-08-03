@@ -1,0 +1,28 @@
+# Auto normalize text files to LF in repo but CRLF in Windows working directory
+* text=auto
+
+# Ensure shell scripts use LF
+*.sh text eol=lf
+
+# Markdown & Config files to LF
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+
+# Source code files to LF
+*.js text eol=lf
+*.jsx text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.scss text eol=lf
+
+# Ignore binary files from EOL normalization
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary

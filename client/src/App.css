@@ -1,0 +1,450 @@
+/* --- General Layout and Typography --- */
+body {
+  background: linear-gradient(130deg, #fff 0%, #f6fcfa 100%);
+  font-family: 'Syne', 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  color: #292d34;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+.page-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 40px 30px 56px 30px; /* Slightly larger padding */
+  background: rgba(255, 255, 255, 0.86);
+  border-radius: 18px;
+  box-shadow: 0 6px 36px 0 rgba(0,0,0,0.1), 0 1.5px 6px 0 rgba(0,196,159,0.07);
+}
+
+/* --- Navigation Bar --- */
+.navbar {
+  background: linear-gradient(95deg, #00C49F 0%, #FFBB28 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;      /* Increased from 0.5rem for more spacing */
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 1.5px 12px 0 rgba(255,187,40,0.11);
+  padding-bottom: 16px; /* increased vertical padding for bigger nav */
+}
+.nav-links {
+  display: flex;
+  justify-content: center; /* centered nav links */
+  align-items: center;
+  gap: 24px;  /* space between menu items */
+  padding: 18px 32px 12px 32px; /* increased bottom padding */
+}
+.nav-links a, .nav-links button {
+  background: transparent;
+  border: none;
+  color: #34374b;
+  font-size: 1.3rem; /* bigger font */
+  font-weight: bold;
+  padding: 10px 24px; /* bigger clickable area */
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+  transition: background 0.18s, color 0.18s;
+  outline: none;
+  font-family: inherit;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.nav-links a.active,
+.nav-links button.active,
+.nav-links a:hover,
+.nav-links button:hover {
+  background: #fffbed;
+  color: #00C49F;
+  text-shadow: 0 2px 8px #ffbb2866;
+}
+.menu-of-day-bar {
+  height: 56px; /* taller bar for days */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  background: #f7faf7;
+  border-radius: 12px;
+  margin: 0 24px 16px 24px; /* bigger bottom margin */
+  padding: 0 12px;
+  font-size: 17px; /* slightly bigger font */
+  user-select: none;
+}
+.menu-day {
+  opacity: 0.6;
+  padding: 6px 20px; /* bigger padding */
+  border-radius: 14px;
+  transition: background 0.19s, color 0.19s, opacity 0.12s;
+  user-select: none;
+  cursor: pointer;
+}
+.menu-day:hover, .menu-day.current-day {
+  background: linear-gradient(90deg, #00C49F 70%, #FFBB28 100%);
+  color: #fff;
+  opacity: 1;
+  font-weight: bold;
+}
+
+/* --- Menu Card --- */
+.menu-card {
+  background: #fff;
+  box-shadow: 0 5px 20px 0 rgba(0,196,159,0.08);
+  border-radius: 18px;
+  margin-bottom: 32px; /* bigger margin */
+  padding: 28px 40px 20px 40px; /* increased padding */
+  transition: box-shadow 0.22s;
+}
+.menu-card h2 {
+  font-size: 1.7rem; /* bigger heading */
+  margin: 0 0 18px 0;
+  color: #00C49F;
+  letter-spacing: 1px;
+}
+.menu-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 44px; /* bigger gap */
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  justify-content: flex-start;
+}
+.meal-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 120px; /* expanded width per meal */
+  user-select: none;
+  transition: transform 0.25s ease;
+}
+.meal-item:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}
+.meal-image {
+  width: 100%;
+  height: 100px;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0, 196, 159, 0.15);
+  margin-bottom: 8px;
+  transition: box-shadow 0.2s;
+}
+.meal-image:hover {
+  box-shadow: 0 12px 28px rgba(0, 196, 159, 0.4);
+}
+.meal-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #34374b;
+  text-align: center;
+}
+
+/* --- Feedback Section --- */
+.feedback-section {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-bottom: 24px; /* more space */
+  justify-content: center;
+}
+
+/* Feedback Cards */
+.feedback-card {
+  background: #fff;
+  flex: 1 1 420px; /* wider cards */
+  min-width: 380px;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px 0 rgba(0,196,159,0.12);
+  margin-bottom: 24px;
+  padding: 36px 40px;
+  transition: box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.feedback-card.overall-feedback {
+  border-left: 9px solid #00C49F;
+}
+.feedback-card.specific-feedback {
+  border-left: 9px solid #FF8042;
+}
+.feedback-card h2 {
+  margin-top: 0;
+  margin-bottom: 18px;
+  font-size: 1.5rem;
+  color: #34374b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+/* --- Feedback Form --- */
+.feedback-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: inherit;
+}
+.feedback-form label {
+  display: block;
+  margin-bottom: 10px;
+  color: #6867a3;
+  font-weight: 600;
+  user-select: none;
+}
+.feedback-form select,
+.feedback-form input[type="text"],
+.feedback-form input[type="email"],
+.feedback-form textarea {
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  background: #f7fafc;
+  border: 1.4px solid #dbdbdb;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  transition: border 0.16s ease-in-out, box-shadow 0.16s ease-in-out;
+  box-sizing: border-box;
+  font-family: inherit;
+  outline-offset: 4px;
+}
+.feedback-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.feedback-form select:focus,
+.feedback-form input[type="text"]:focus,
+.feedback-form textarea:focus {
+  border: 2px solid #00C49F;
+  box-shadow: 0 0 8px 3px #00c49f70;
+  outline: none;
+}
+.feedback-form button {
+  background: linear-gradient(95deg, #00C49F 60%, #FFBB28 100%);
+  box-shadow: 0 3px 18px 0 #ffbb2844;
+  color: #fff;
+  font-weight: 700;
+  padding: 16px 40px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 1.15rem;
+  letter-spacing: 0.05rem;
+  margin-top: 12px;
+  transition: background 0.22s, transform 0.18s;
+  user-select: none;
+  align-self: flex-start;
+}
+.feedback-form button:hover,
+.feedback-form button:focus {
+  background: linear-gradient(95deg, #FF8042 0%, #00C49F 100%);
+  transform: scale(1.07);
+  outline: none;
+}
+
+/* --- Submission Message --- */
+.message {
+  background: linear-gradient(90deg, #FFBB28 60%, #00C49F 100%);
+  color: #fff;
+  padding: 18px 36px;
+  border-radius: 1.8rem;
+  margin: 32px auto 0 auto;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 3px 16px 0 #00c49f44;
+  letter-spacing: 0.8px;
+  font-size: 1.12rem;
+  user-select: none;
+}
+
+/* --- Analytics Dashboard --- */
+.analytics-dashboard {
+  max-width: 1200px; /* bigger container */
+  margin: 48px auto 0 auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 36px 40px 48px 40px;
+  box-shadow: 0 14px 44px 0 #00c49f22;
+}
+
+.analytics-dashboard h1 {
+  text-align: center;
+  color: #00C49F;
+  margin-bottom: 48px;
+  font-size: 2.6rem;
+}
+
+.analytics-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+}
+
+.chart-card {
+  flex: 1 1 400px;
+  background: #f9fafc;
+  padding: 32px 28px;
+  border-radius: 20px;
+  box-shadow: 0 3px 18px 0 #ffbb287a;
+  min-width: 360px;
+}
+
+/* --- Misc --- */
+::-webkit-scrollbar {
+  width: 8px;
+  background: #f3f5f8;
+}
+::-webkit-scrollbar-thumb {
+  background: #ffbb2866;
+  border-radius: 8px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1100px) {
+  .feedback-section, .analytics-grid {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .page-container, .analytics-dashboard {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-links {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .nav-links a, .nav-links button {
+    padding: 12px 24px;
+  }
+  .menu-of-day-bar {
+    font-size: 14px;
+    gap: 8px;
+    padding: 6px 10px;
+    height: 48px;
+  }
+  .menu-day {
+    padding: 4px 10px;
+  }
+  .menu-card {
+    padding: 20px 24px 16px 24px;
+  }
+  .feedback-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+    padding: 24px 28px;
+  }
+  .analytics-dashboard {
+    max-width: 100%;
+    margin: 32px 8px 0 8px;
+    padding: 24px;
+  }
+  .chart-card {
+    min-width: 100%;
+  }
+}
+/* --- BIGGER MENU CARD --- */
+.menu-card.menu-card-large {
+  padding: 48px 64px 36px 64px;
+  margin-bottom: 48px;
+}
+
+.menu-list.menu-list-large {
+  gap: 38px 72px;
+  justify-content: flex-start;
+}
+
+.meal-item {
+  width: 180px;
+}
+
+.meal-image {
+  width: 160px;
+  height: 140px;
+  border-radius: 22px;
+  box-shadow: 0 10px 28px rgba(0, 196, 159, 0.19);
+  margin-bottom: 10px;
+  transition: box-shadow 0.2s, transform 0.18s;
+}
+
+.meal-image:hover {
+  box-shadow: 0 16px 42px rgba(255,187,40,0.16), 0 9px 24px rgba(0,196,159,0.25);
+  transform: scale(1.08);
+}
+
+.meal-name {
+  font-size: 1.18rem;
+  margin-top: 6px;
+}
+
+.menu-card.menu-card-large h2 {
+  font-size: 2.2rem;
+  margin-bottom: 32px;
+}
+
+/* Responsive tweak for larger menu */
+@media (max-width: 900px) {
+  .menu-card.menu-card-large {
+    padding: 32px 12px 24px 12px;
+  }
+  .menu-list.menu-list-large {
+    gap: 18px 18px;
+  }
+  .meal-item {
+    width: 120px;
+  }
+  .meal-image {
+    width: 100px;
+    height: 80px;
+  }
+}
+
+body {
+  /* Keep a very light, food-friendly background */
+  background: linear-gradient(120deg, #f8fafb 0%, #faf2e4 100%);
+  font-family: 'Syne', 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  color: #292d34;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+}
+
+/* Menu Card: light pistachio green (friendly menu color) */
+.menu-card {
+  background: rgba(230, 255, 237, 0.82) !important; /* #e6ffed */
+  /* Optionally, add a gentle border */
+  border-radius: 28px;
+  box-shadow: 0 6px 36px 0 rgba(0,196,159,0.10), 0 1.5px 6px 0 rgba(0,196,159,0.09);
+}
+
+/* Feedback Card: light yellow/orange cream */
+.feedback-card {
+  background: rgba(255, 249, 228, 0.93) !important; /* #fff9e4 */
+  border-radius: 28px;
+  box-shadow: 0 8px 36px 0 rgba(255,187,40,0.10), 0 2px 8px 0 rgba(255,128,66,0.06);
+}
+
+/* Analytics Dashboard/Card: extra light sky blue */
+.analytics-dashboard,
+.chart-card {
+  background: rgba(241, 248, 255, 0.92) !important; /* #f1f8ff */
+  border-radius: 28px;
+  box-shadow: 0 12px 44px 0 #00c49f14;
+}
+
+/* Ensure all .page-container are transparent, so only content cards have color */
+.page-container {
+  background: transparent !important;
+}
